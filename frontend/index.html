@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow — Finanças Pessoais</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones do Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <!-- Chart.js para os gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- ============================================================
+     TELA DE LOGIN / CADASTRO
+     Mostrada quando o usuário não está logado
+============================================================ -->
+    <div id="tela-auth" class="tela-auth">
+
+        <!-- Logo -->
+        <div class="auth-logo">
+            <div class="logo-icon">₿</div>
+            <h1>MoneyUp</h1>
+            <p>Controle seu dinheiro de forma inteligente</p>
+        </div>
+
+        <!-- Abas Login / Cadastro -->
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button class="tab-btn ativo" onclick="mostrarAba('login')">Entrar</button>
+                <button class="tab-btn" onclick="mostrarAba('cadastro')">Cadastrar</button>
+            </div>
+
+            <!-- Formulário de Login -->
+            <div id="form-login" class="auth-form">
+                <div class="campo">
+                    <label>E-mail</label>
+                    <input type="email" id="login-email" placeholder="seu@email.com">
+                </div>
+                <div class="campo">
+                    <label>Senha</label>
+                    <input type="password" id="login-senha" placeholder="••••••">
+                </div>
+                <button class="btn-principal" onclick="fazerLogin()">Entrar →</button>
+                <p id="erro-login" class="mensagem-erro"></p>
+            </div>
+
+            <!-- Formulário de Cadastro -->
+            <div id="form-cadastro" class="auth-form" style="display:none">
+                <div class="campo">
+                    <label>Nome completo</label>
+                    <input type="text" id="cad-nome" placeholder="Seu nome">
+                </div>
+                <div class="campo">
+                    <label>E-mail</label>
+                    <input type="email" id="cad-email" placeholder="seu@email.com">
+                </div>
+                <div class="campo">
+                    <label>Senha</label>
+                    <input type="password" id="cad-senha" placeholder="Mínimo 6 caracteres">
+                </div>
+                <button class="btn-principal" onclick="fazerCadastro()">Criar conta →</button>
+                <p id="erro-cadastro" class="mensagem-erro"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+     DASHBOARD PRINCIPAL
+     Mostrado após o login
+============================================================ -->
+    <div id="app" class="app" style="display:none">
+
+        <!-- Barra lateral de navegação -->
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-icon-small">₿</span>
+                <span>FinanceFlow</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-item ativo" onclick="mostrarSecao('painel')">
+                        <span class="nav-icon">📊</span> Painel
+                    </a></li>
+                <li><a href="#" class="nav-item" onclick="mostrarSecao('upload')">
+                        <span class="nav-icon">📄</span> Enviar Extrato
+                    </a></li>
+                <li><a href="#" class="nav-item" onclick="mostrarSecao('gastos')">
+                        <span class="nav-icon">💸</span> Meus Gastos
+                    </a></li>
+                <li><a href="#" class="nav-item" onclick="mostrarSecao('metas')">
+                        <span class="nav-icon">🎯</span> Metas
+                    </a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <span id="nome-usuario-sidebar"></span>
+                <button class="btn-sair" onclick="fazerLogout()">Sair</button>
+            </div>
+        </nav>
+
+        <!-- Conteúdo principal -->
+        <main class="conteudo">
+
+            <!-- ================================
+             SEÇÃO: PAINEL / DASHBOARD
+        ================================ -->
+            <section id="secao-painel" class="secao">
+                <div class="secao-header">
+                    <h2>Olá, <span id="nome-saudacao">usuário</span> 👋</h2>
+                    <p>Aqui está o seu resumo financeiro</p>
+                </div>
+
+                <!-- Cards de resumo -->
+                <div class="cards-resumo">
+                    <div class="card card-verde">
+                        <div class="card-label">Total de Entradas</div>
+                        <div class="card-valor" id="card-entradas">R$ 0,00</div>
+                        <div class="card-icon">↑</div>
+                    </div>
+                    <div class="card card-vermelho">
+                        <div class="card-label">Total de Saídas</div>
+                        <div class="card-valor" id="card-saidas">R$ 0,00</div>
+                        <div class="card-icon">↓</div>
+                    </div>
+                    <div class="card card-azul">
+                        <div class="card-label">Saldo Atual</div>
+                        <div class="card-valor" id="card-saldo">R$ 0,00</div>
+                        <div class="card-icon">≈</div>
+                    </div>
+                </div>
+
+                <!-- Análise da IA -->
+                <div class="card-analise" id="card-analise" style="display:none">
+                    <h3>🤖 Análise da IA</h3>
+                    <p id="texto-analise"></p>
+                </div>
+
+                <!-- Sugestões de economia -->
+                <div id="secao-sugestoes" style="display:none">
+                    <h3 class="titulo-secao">💡 Sugestões para economizar</h3>
+                    <div class="lista-sugestoes" id="lista-sugestoes"></div>
+                </div>
+
+                <!-- Gráfico de gastos por categoria -->
+                <div class="grafico-container" id="container-grafico" style="display:none">
+                    <h3 class="titulo-secao">📈 Gastos por categoria</h3>
+                    <div class="grafico-wrapper">
+                        <canvas id="grafico-categorias"></canvas>
+                    </div>
+                </div>
+
+                <!-- Mensagem quando não há dados -->
+                <div id="mensagem-sem-dados" class="mensagem-vazia">
+                    <div class="vazio-icon">📁</div>
+                    <h3>Nenhum extrato analisado ainda</h3>
+                    <p>Envie o seu extrato bancário em PDF para começar a análise automática</p>
+                    <button class="btn-principal" onclick="mostrarSecao('upload')">
+                        Enviar extrato agora →
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================================
+             SEÇÃO: UPLOAD DO EXTRATO
+        ================================ -->
+            <section id="secao-upload" class="secao" style="display:none">
+                <div class="secao-header">
+                    <h2>📄 Enviar Extrato Bancário</h2>
+                    <p>Faça upload do PDF do seu extrato dos últimos 3 meses</p>
+                </div>
+
+                <div class="upload-card">
+                    <!-- Área de arraste / seleção de arquivo -->
+                    <div class="upload-area" id="upload-area" onclick="document.getElementById('input-pdf').click()">
+                        <div class="upload-icon">📎</div>
+                        <h3>Clique para selecionar ou arraste o arquivo</h3>
+                        <p>Formato aceito: PDF (máximo 10MB)</p>
+                        <!-- Input oculto que abre a janela de seleção -->
+                        <input type="file" id="input-pdf" accept=".pdf" style="display:none"
+                            onchange="selecionarArquivo(event)">
+                    </div>
+
+                    <!-- Nome do arquivo selecionado -->
+                    <div id="arquivo-selecionado" class="arquivo-info" style="display:none">
+                        <span class="arquivo-icon">✅</span>
+                        <span id="nome-arquivo"></span>
+                        <button onclick="removerArquivo()" class="btn-remover">✕</button>
+                    </div>
+
+                    <!-- Botão de envio -->
+                    <button class="btn-principal btn-upload" id="btn-analisar" onclick="enviarExtrato()"
+                        style="display:none">
+                        🔍 Analisar com IA →
+                    </button>
+
+                    <!-- Barra de progresso (aparece durante o upload) -->
+                    <div id="progresso" class="progresso-container" style="display:none">
+                        <div class="progresso-barra">
+                            <div class="progresso-preenchimento" id="progresso-fill"></div>
+                        </div>
+                        <p id="progresso-texto">Enviando arquivo...</p>
+                    </div>
+                </div>
+
+                <!-- Instruções -->
+                <div class="instrucoes-card">
+                    <h3>Como obter o extrato bancário?</h3>
+                    <ol>
+                        <li>Acesse o aplicativo ou site do seu banco</li>
+                        <li>Vá em "Extratos" ou "Histórico de transações"</li>
+                        <li>Selecione os últimos 3 meses</li>
+                        <li>Clique em "Exportar" ou "Baixar PDF"</li>
+                        <li>Faça o upload do arquivo aqui</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- ================================
+             SEÇÃO: GASTOS DETALHADOS
+        ================================ -->
+            <section id="secao-gastos" class="secao" style="display:none">
+                <div class="secao-header">
+                    <h2>💸 Meus Gastos</h2>
+                    <p>Todas as transações identificadas no seu extrato</p>
+                </div>
+
+                <!-- Filtro por categoria -->
+                <div class="filtros">
+                    <select id="filtro-categoria" onchange="filtrarGastos()">
+                        <option value="">Todas as categorias</option>
+                        <option value="alimentação">🍔 Alimentação</option>
+                        <option value="moradia">🏠 Moradia</option>
+                        <option value="água">💧 Água</option>
+                        <option value="luz">💡 Luz</option>
+                        <option value="internet">📶 Internet</option>
+                        <option value="transporte">🚌 Transporte</option>
+                        <option value="lazer">🎮 Lazer</option>
+                        <option value="saúde">💊 Saúde</option>
+                        <option value="outros">📦 Outros</option>
+                    </select>
+                    <select id="filtro-tipo" onchange="filtrarGastos()">
+                        <option value="">Entradas e Saídas</option>
+                        <option value="entrada">↑ Entradas</option>
+                        <option value="saida">↓ Saídas</option>
+                    </select>
+                </div>
+
+                <!-- Tabela de gastos -->
+                <div class="tabela-container">
+                    <table class="tabela-gastos" id="tabela-gastos">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Tipo</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpo-tabela">
+                            <!-- Linhas inseridas pelo JavaScript -->
+                        </tbody>
+                    </table>
+                    <p id="tabela-vazia" class="texto-vazio" style="display:none">
+                        Nenhum gasto encontrado. Envie seu extrato para começar.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================================
+             SEÇÃO: METAS FINANCEIRAS
+        ================================ -->
+            <section id="secao-metas" class="secao" style="display:none">
+                <div class="secao-header">
+                    <h2>🎯 Metas Financeiras</h2>
+                    <p>Defina objetivos e acompanhe seu progresso</p>
+                </div>
+
+                <!-- Formulário de nova meta -->
+                <div class="meta-form-card">
+                    <h3>+ Criar nova meta</h3>
+                    <div class="meta-form">
+                        <div class="campo">
+                            <label>O que você quer alcançar?</label>
+                            <input type="text" id="meta-titulo"
+                                placeholder="Ex: Viagem para a praia, Comprar celular...">
+                        </div>
+                        <div class="campo">
+                            <label>Valor necessário (R$)</label>
+                            <input type="number" id="meta-valor" placeholder="2000.00" step="0.01">
+                        </div>
+                        <div class="campo">
+                            <label>Prazo (opcional)</label>
+                            <input type="date" id="meta-prazo">
+                        </div>
+                        <button class="btn-principal" onclick="criarMeta()">Criar meta →</button>
+                        <p id="erro-meta" class="mensagem-erro"></p>
+                    </div>
+                </div>
+
+                <!-- Lista de metas -->
+                <div id="lista-metas" class="lista-metas">
+                    <!-- Metas inseridas pelo JavaScript -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,785 @@
+/* ============================================================
+   style.css - Estilos do FinanceFlow
+   ============================================================
+   Paleta: fundo escuro #0d0f14, acentos dourados #f0c040
+   Fonte: Syne (títulos) + DM Sans (texto)
+   ============================================================ */
+
+/* --- Reset básico e variáveis de cor --- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-principal: #0d0f14;
+    --bg-card:      #161a23;
+    --bg-card2:     #1e2330;
+    --borda:        #2a3145;
+    --dourado:      #f0c040;
+    --dourado-esc:  #c9a030;
+    --verde:        #3ddc84;
+    --vermelho:     #ff5c5c;
+    --azul:         #5b9cf6;
+    --texto:        #e4e8f0;
+    --texto-suave:  #8a92a6;
+    --fonte-titulo: 'Syne', sans-serif;
+    --fonte-corpo:  'DM Sans', sans-serif;
+    --raio:         14px;
+}
+
+body {
+    background: var(--bg-principal);
+    color: var(--texto);
+    font-family: var(--fonte-corpo);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ============================================================
+   TELA DE AUTENTICAÇÃO (Login / Cadastro)
+============================================================ */
+.tela-auth {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse 600px 400px at 70% 10%, #1a2540 0%, transparent 70%),
+        radial-gradient(ellipse 400px 300px at 10% 80%, #1a1e10 0%, transparent 60%),
+        var(--bg-principal);
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.logo-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--dourado);
+    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: #000;
+    font-family: var(--fonte-titulo);
+    font-weight: 800;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 32px rgba(240,192,64,0.3);
+}
+
+.auth-logo h1 {
+    font-family: var(--fonte-titulo);
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--texto);
+}
+
+.auth-logo p {
+    color: var(--texto-suave);
+    margin-top: 6px;
+}
+
+.auth-card {
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 32px;
+    width: 100%;
+    max-width: 420px;
+}
+
+/* Abas de login/cadastro */
+.auth-tabs {
+    display: flex;
+    background: var(--bg-principal);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 28px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: var(--texto-suave);
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--fonte-corpo);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.tab-btn.ativo {
+    background: var(--dourado);
+    color: #000;
+    font-weight: 700;
+}
+
+/* ============================================================
+   CAMPOS DE FORMULÁRIO
+============================================================ */
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-bottom: 7px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg-principal);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    color: var(--texto);
+    font-family: var(--fonte-corpo);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: var(--dourado);
+}
+
+/* ============================================================
+   BOTÕES
+============================================================ */
+.btn-principal {
+    width: 100%;
+    padding: 14px;
+    background: var(--dourado);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-family: var(--fonte-titulo);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 8px;
+}
+
+.btn-principal:hover  { background: var(--dourado-esc); }
+.btn-principal:active { transform: scale(0.98); }
+
+.btn-sair {
+    background: transparent;
+    border: 1px solid var(--borda);
+    color: var(--texto-suave);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+.btn-sair:hover { border-color: var(--vermelho); color: var(--vermelho); }
+
+.mensagem-erro {
+    color: var(--vermelho);
+    font-size: 13px;
+    margin-top: 10px;
+    min-height: 20px;
+}
+
+/* ============================================================
+   LAYOUT PRINCIPAL DO APP (após login)
+============================================================ */
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Barra lateral --- */
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: var(--bg-card);
+    border-right: 1px solid var(--borda);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--fonte-titulo);
+    font-weight: 800;
+    font-size: 18px;
+    padding: 0 8px;
+    margin-bottom: 36px;
+}
+
+.logo-icon-small {
+    width: 36px;
+    height: 36px;
+    background: var(--dourado);
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #000;
+}
+
+.nav-menu {
+    list-style: none;
+    flex: 1;
+}
+
+.nav-menu li { margin-bottom: 4px; }
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--texto-suave);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.nav-item:hover { background: var(--bg-card2); color: var(--texto); }
+.nav-item.ativo { background: var(--dourado); color: #000; font-weight: 700; }
+
+.nav-icon { font-size: 17px; }
+
+.sidebar-footer {
+    border-top: 1px solid var(--borda);
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-footer span {
+    font-size: 13px;
+    color: var(--texto-suave);
+    padding: 0 4px;
+}
+
+/* --- Área de conteúdo principal --- */
+.conteudo {
+    margin-left: 240px;
+    flex: 1;
+    padding: 40px;
+    max-width: 1100px;
+}
+
+.secao { display: block; }
+
+.secao-header { margin-bottom: 32px; }
+.secao-header h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+.secao-header p { color: var(--texto-suave); margin-top: 6px; }
+
+.titulo-secao {
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 32px 0 16px;
+}
+
+/* ============================================================
+   CARDS DE RESUMO
+============================================================ */
+.cards-resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-label {
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.card-valor {
+    font-family: var(--fonte-titulo);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.card-icon {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 28px;
+    opacity: 0.25;
+}
+
+.card-verde  .card-valor { color: var(--verde); }
+.card-vermelho .card-valor { color: var(--vermelho); }
+.card-azul   .card-valor { color: var(--azul); }
+
+.card-verde  { border-top: 3px solid var(--verde); }
+.card-vermelho { border-top: 3px solid var(--vermelho); }
+.card-azul   { border-top: 3px solid var(--azul); }
+
+/* ============================================================
+   ANÁLISE E SUGESTÕES
+============================================================ */
+.card-analise {
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--dourado);
+    border-radius: var(--raio);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+}
+
+.card-analise h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.lista-sugestoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sugestao-item {
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--texto-suave);
+    line-height: 1.5;
+}
+
+.sugestao-item::before {
+    content: '💡';
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+/* ============================================================
+   GRÁFICO
+============================================================ */
+.grafico-container {
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 24px;
+    margin-top: 8px;
+}
+
+.grafico-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   TELA VAZIA (sem dados)
+============================================================ */
+.mensagem-vazia {
+    text-align: center;
+    padding: 60px 20px;
+    border: 2px dashed var(--borda);
+    border-radius: var(--raio);
+}
+
+.vazio-icon { font-size: 48px; margin-bottom: 16px; }
+.mensagem-vazia h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+.mensagem-vazia p {
+    color: var(--texto-suave);
+    margin-bottom: 24px;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.mensagem-vazia .btn-principal { max-width: 220px; margin: 0 auto; }
+
+/* ============================================================
+   UPLOAD DE ARQUIVO
+============================================================ */
+.upload-card {
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 32px;
+    margin-bottom: 24px;
+}
+
+.upload-area {
+    border: 2px dashed var(--borda);
+    border-radius: var(--raio);
+    padding: 48px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.upload-area:hover {
+    border-color: var(--dourado);
+    background: rgba(240,192,64,0.04);
+}
+
+.upload-icon { font-size: 40px; margin-bottom: 14px; }
+.upload-area h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+.upload-area p { color: var(--texto-suave); font-size: 13px; }
+
+/* Info do arquivo selecionado */
+.arquivo-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-card2);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.arquivo-icon { font-size: 18px; }
+
+.btn-remover {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: var(--texto-suave);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+.btn-remover:hover { color: var(--vermelho); background: rgba(255,92,92,0.1); }
+
+.btn-upload { margin-top: 20px; max-width: 300px; }
+
+/* Barra de progresso */
+.progresso-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.progresso-barra {
+    height: 6px;
+    background: var(--bg-card2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progresso-preenchimento {
+    height: 100%;
+    background: var(--dourado);
+    width: 0%;
+    transition: width 0.4s ease;
+    border-radius: 999px;
+}
+
+#progresso-texto { font-size: 13px; color: var(--texto-suave); }
+
+/* Instruções de como obter o extrato */
+.instrucoes-card {
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 24px;
+}
+
+.instrucoes-card h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.instrucoes-card ol {
+    padding-left: 20px;
+    color: var(--texto-suave);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* ============================================================
+   FILTROS E TABELA DE GASTOS
+============================================================ */
+.filtros {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filtros select {
+    padding: 10px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    color: var(--texto);
+    font-family: var(--fonte-corpo);
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    min-width: 200px;
+}
+
+.tabela-container {
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    overflow: hidden;
+    overflow-x: auto;
+}
+
+.tabela-gastos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabela-gastos thead {
+    background: var(--bg-card2);
+    border-bottom: 1px solid var(--borda);
+}
+
+.tabela-gastos th {
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--texto-suave);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: var(--fonte-titulo);
+}
+
+.tabela-gastos td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--borda);
+    color: var(--texto);
+}
+
+.tabela-gastos tbody tr:last-child td { border-bottom: none; }
+.tabela-gastos tbody tr:hover { background: var(--bg-card2); }
+
+/* Badge de categoria */
+.badge-categoria {
+    background: var(--bg-card2);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+/* Badge de tipo (entrada/saída) */
+.badge-entrada {
+    background: rgba(61,220,132,0.12);
+    color: var(--verde);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+    display: inline-block;
+    font-weight: 600;
+}
+
+.badge-saida {
+    background: rgba(255,92,92,0.12);
+    color: var(--vermelho);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+    display: inline-block;
+    font-weight: 600;
+}
+
+.valor-entrada { color: var(--verde); font-weight: 600; }
+.valor-saida   { color: var(--vermelho); font-weight: 600; }
+
+.texto-vazio {
+    text-align: center;
+    padding: 40px;
+    color: var(--texto-suave);
+}
+
+/* ============================================================
+   METAS FINANCEIRAS
+============================================================ */
+.meta-form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 28px;
+    margin-bottom: 32px;
+}
+
+.meta-form-card h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.meta-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    align-items: end;
+}
+
+.meta-form .campo { margin-bottom: 0; }
+
+.meta-form .btn-principal {
+    width: auto;
+    padding: 12px 20px;
+    white-space: nowrap;
+}
+
+.lista-metas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.meta-card {
+    background: var(--bg-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 24px;
+}
+
+.meta-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.meta-valores {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-bottom: 14px;
+}
+
+.meta-valor-atual { color: var(--texto); font-weight: 600; }
+
+/* Barra de progresso da meta */
+.meta-barra-bg {
+    height: 8px;
+    background: var(--bg-card2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.meta-barra-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--dourado), var(--dourado-esc));
+    border-radius: 999px;
+    transition: width 0.5s ease;
+}
+
+.meta-porcentagem {
+    font-size: 12px;
+    color: var(--texto-suave);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.meta-prazo { font-size: 12px; color: var(--texto-suave); margin-top: 12px; }
+
+.btn-deletar-meta {
+    background: transparent;
+    border: 1px solid var(--borda);
+    color: var(--texto-suave);
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 14px;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.btn-deletar-meta:hover {
+    border-color: var(--vermelho);
+    color: var(--vermelho);
+}
+
+/* ============================================================
+   RESPONSIVO — Telas menores
+============================================================ */
+@media (max-width: 900px) {
+    .sidebar { width: 60px; padding: 16px 8px; }
+    .sidebar-logo span:last-child,
+    .nav-item span:last-child,
+    .sidebar-footer span { display: none; }
+    .conteudo { margin-left: 60px; padding: 24px 16px; }
+    .cards-resumo { grid-template-columns: 1fr; }
+    .meta-form { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   ANIMAÇÃO DE ENTRADA
+============================================================ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.secao { animation: fadeIn 0.3s ease; }
+.card  { animation: fadeIn 0.3s ease; }
